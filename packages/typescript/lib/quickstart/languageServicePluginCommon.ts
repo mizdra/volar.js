@@ -39,7 +39,10 @@ export function createLanguageCommon(
 	const language = createLanguage<string>(
 		[
 			...createPluginResult.languagePlugins,
-			{ getLanguageId: resolveFileLanguageId },
+			{ getLanguageId: (fileName: string) => {
+				const scriptInfo = getScriptInfo(fileName);
+				return scriptInfo?.languageId ?? resolveFileLanguageId(fileName);
+			}},
 		],
 		new FileMap(ts.sys.useCaseSensitiveFileNames),
 		(fileName, _, shouldRegister) => {
